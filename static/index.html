@@ -86,6 +86,43 @@
       <small data-i="caution">Yüzdeler modelin sınıf olasılıklarıdır. İddianın gerçek dünyadaki doğruluğunu göstermez.</small>
     </section>
   </form>
+  <section class="model-card" aria-labelledby="model-title">
+    <div class="model-heading">
+      <div>
+        <h2 id="model-title" data-i="modelTitle">Model ve eğitim bilgileri</h2>
+        <p data-i="modelIntro">Türkçe ELECTRA üzerine LoRA ile ince ayarlanmış, dört sınıflı kaynak temelli iddia doğrulama modeli.</p>
+      </div>
+      <span class="model-tag">ELECTRA-TR · LoRA</span>
+    </div>
+    <div class="model-base">
+      <span class="model-label" data-i="baseModel">Temel model</span>
+      <a href="https://huggingface.co/dbmdz/electra-base-turkish-cased-discriminator/tree/44ba696463e4d853078f3094cec76ba4e924cfd1" target="_blank" rel="noopener noreferrer">dbmdz/electra-base-turkish-cased-discriminator ↗</a>
+    </div>
+    <div class="model-facts">
+      <div><span class="model-label" data-i="trainingExamples">Eğitim örnekleri</span><strong data-i="examplesCount">4.800</strong></div>
+      <div><span class="model-label" data-i="trainableShare">Eğitilebilir parametre</span><strong data-i="shareValue">%2,85</strong></div>
+      <div><span class="model-label" data-i="loraRank">LoRA rank / alpha</span><strong>16 / 32</strong></div>
+    </div>
+    <details class="model-details">
+      <summary><span data-i="technicalDetails">Teknik ayrıntılar ve sürümler</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+      <div class="model-detail-body">
+        <div class="model-spec"><span data-i="adapterLabel">LoRA adaptörü</span><a href="https://huggingface.co/angeldust007/tr-factbench-electra-lora/tree/14bca36dac817c7c55713c23df48a307903f1059" target="_blank" rel="noopener noreferrer">angeldust007/tr-factbench-electra-lora ↗</a></div>
+        <div class="model-spec"><span data-i="baseRevision">Temel model sürümü</span><code>44ba696463e4d853078f3094cec76ba4e924cfd1</code></div>
+        <div class="model-spec"><span data-i="adapterRevision">Adaptör sürümü</span><code>14bca36dac817c7c55713c23df48a307903f1059</code></div>
+        <div class="model-spec"><span data-i="trainingRun">Eğitim koşusu / checkpoint</span><code>H1_DROP10_S45_ABLATION · checkpoint-2400</code></div>
+        <div class="model-spec"><span data-i="dataLabel">Eğitim verisi</span><span data-i="dataValue">TR-FactBench: 4.800 örnek, sınıf başına 1.200; finans, hukuk ve sağlık. Eğitim etiketleri silver (insan doğrulamalı gold değil).</span></div>
+        <div class="model-spec"><span data-i="fineTune">İnce ayar</span><span data-i="fineTuneValue">LoRA r=16, α=32; dropout=0,10; all-linear hedefi; seed=45.</span></div>
+        <div class="model-spec"><span data-i="scheduleLabel">Eğitim ayarları</span><span data-i="scheduleValue">LR=2×10⁻⁴, batch=8, 5 epoch planı; seçilen checkpoint: 4. epoch / 2.400 adım. Warmup=0,06, weight decay=0,01, en çok 512 token.</span></div>
+        <div class="model-spec"><span data-i="paramsLabel">Parametreler</span><span data-i="paramsValue">113.868.296 toplam / 3.247.876 eğitilebilir.</span></div>
+        <p class="model-note" data-i="modelNote">Model yalnız verilen kaynak, soru ve iddiayı karşılaştırır; gerçek dünya doğruluğunu garanti etmez. Klinik, hukuki veya finansal kararlar için tek başına kullanılmamalıdır.</p>
+      </div>
+    </details>
+    <div class="model-links">
+      <a href="https://huggingface.co/angeldust007/tr-factbench-electra-lora" target="_blank" rel="noopener noreferrer" data-i="modelLink">Model kartı ↗</a>
+      <a href="https://github.com/EngindalgaMaku/tr-factbench" target="_blank" rel="noopener noreferrer" data-i="datasetLink">TR-FactBench araştırma deposu ↗</a>
+      <a href="https://github.com/EngindalgaMaku/tr-factbench-demo" target="_blank" rel="noopener noreferrer" data-i="sourceLink">Demo kodu ↗</a>
+    </div>
+  </section>
 </main>
 <footer>
   <div><svg><use href="#university"/></svg><span data-i="university">Burdur Mehmet Akif Ersoy Üniversitesi</span><b>·</b><span data-i="institute">Fen Bilimleri Enstitüsü</span></div>
