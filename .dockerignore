@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!app.py
+!model_files.py
+!inference.py
+!static/
+!static/**

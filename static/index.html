@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f9ff">
+  <title>TR-FactBench · Türkçe İddia Doğrulama</title>
+  <meta name="description" content="Türkçe bir iddianın verdiğiniz kaynak metinle ne ölçüde desteklendiğini TR-FactBench'in ELECTRA-TR modeliyle değerlendirin.">
+  <link rel="icon" href="/mark.svg">
+  <link rel="preload" as="font" href="/fonts/manrope-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v6a1 1 0 0 0 1 1h6M8 13h8m-8 4h6M8 9h1"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M20.5 11.5a9 9 0 0 1-12.8 8.2L3 21l1.4-4.9A9 9 0 1 1 20.5 11.5Z"/><path d="M9 9a2.7 2.7 0 0 1 5.2.7c0 2-2.6 2.2-2.6 3.5m0 3h.01"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path d="M3 7a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v6c0 3.7-2.4 5.7-5.6 6.3l-.8-2.5C6 16 7 15 7 13H4a1 1 0 0 1-1-1Zm11 0a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v6c0 3.7-2.4 5.7-5.6 6.3l-.8-2.5C17 16 18 15 18 13h-3a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18m-13 0V3h8v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.2"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Zm-3.5 9.6 2.4 2.5 4.8-5.2"/></symbol>
+  <symbol id="university" viewBox="0 0 24 24"><path d="M2 8 12 3l10 5v1H2Zm3 4v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol>
+</svg>
+<header>
+  <div class="nav">
+    <a href="/" class="brand"><img src="/mark.svg" alt="" width="36" height="36">TR-FactBench</a>
+    <nav>
+      <button id="how" aria-haspopup="dialog"><svg><use href="#info"/></svg><span data-i="how">Nasıl çalışır?</span></button>
+      <a id="github" aria-label="GitHub" title="GitHub" href="https://github.com/EngindalgaMaku/tr-factbench" rel="noopener noreferrer" target="_blank">
+        <svg viewBox="0 0 24 24" class="git"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <button id="language" title="English" aria-label="English"><svg><use href="#globe"/></svg><span>EN</span></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <canvas id="mesh" aria-hidden="true"></canvas>
+  <div class="intro">
+    <span class="badge"><i></i><span data-i="live">Canlı demo</span></span>
+    <h1 data-i="title">Türkçe İddia Doğrulama</h1>
+    <p data-i="intro">TR-FactBench, Türkçe bir iddianın verilen kaynak metinle ne ölçüde desteklendiğini değerlendiren bir araştırma projesidir.</p>
+  </div>
+  <form id="verify" class="card" autocomplete="off" novalidate>
+    <div class="field">
+      <div class="row">
+        <label for="context"><svg><use href="#doc"/></svg><span data-i="source">Kaynak metin</span></label>
+        <div class="chooser">
+          <button type="button" id="examples" aria-expanded="false" aria-controls="options">
+            <svg><use href="#book"/></svg><span data-i="examples">Örnek seç</span><svg class="chevron"><use href="#down"/></svg>
+          </button>
+          <div id="options" hidden></div>
+        </div>
+      </div>
+      <div class="box">
+        <textarea id="context" required maxlength="4000" placeholder="İddiayı kontrol etmek için kaynak metni buraya yapıştırın…" rows="4"></textarea>
+        <span class="count" aria-hidden="true">0 / 4000</span>
+      </div>
+    </div>
+    <div class="field">
+      <label for="question"><svg><use href="#chat"/></svg><span data-i="question">Soru</span><small data-i="optional">(isteğe bağlı)</small></label>
+      <input id="question" maxlength="500" placeholder="İddia hangi soruya yanıt veriyor?">
+    </div>
+    <div class="field">
+      <label for="claim"><svg><use href="#quote"/></svg><span data-i="claim">İddia</span></label>
+      <div class="box">
+        <textarea id="claim" required maxlength="1000" rows="2" placeholder="Doğrulamak istediğiniz iddiayı yazın…"></textarea>
+        <span class="count" aria-hidden="true">0 / 1000</span>
+      </div>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" id="clear"><svg><use href="#trash"/></svg><span data-i="clear">Temizle</span></button>
+      <button type="submit" id="submit"><svg><use href="#shield"/></svg><span data-i="submit">İddiayı doğrula</span></button>
+    </div>
+    <noscript>Demoyu çalıştırmak için JavaScript’i etkinleştirin.</noscript>
+    <section id="result" tabindex="-1" aria-live="polite" hidden>
+      <div class="row"><h2 data-i="result">Model kararı</h2><span class="model">ELECTRA-TR · LoRA</span></div>
+      <h3></h3><p></p>
+      <div id="bars"></div>
+      <small data-i="caution">Yüzdeler modelin sınıf olasılıklarıdır. İddianın gerçek dünyadaki doğruluğunu göstermez.</small>
+    </section>
+  </form>
+</main>
+<footer>
+  <div><svg><use href="#university"/></svg><span data-i="university">Burdur Mehmet Akif Ersoy Üniversitesi</span><b>·</b><span data-i="institute">Fen Bilimleri Enstitüsü</span></div>
+  <div>Engin Dalga <b>·</b> Serkan Ballı</div>
+</footer>
+<dialog id="help" aria-labelledby="guide">
+  <div class="row"><h2 data-i="how" id="guide">Nasıl çalışır?</h2><button id="close" aria-label="Kapat"><svg><use href="#close-icon"/></svg></button></div>
+  <p data-i="guide">Kaynak metni ve bir iddiayı Türkçe girin. İsterseniz iddianın yanıtladığı soruyu da ekleyin. ELECTRA-TR modeli yalnızca bu girdileri karşılaştırır. İnternette arama yapmaz.</p>
+  <dl></dl>
+  <p data-i="privacy">Toplam girdi sınırı 512 token’dır. Metinler bu sunucuda işlenir ve uygulama tarafından kaydedilmez. Kişisel veya gizli bilgiler girmeyin.</p>
+  <a href="https://huggingface.co/angeldust007/tr-factbench-electra-lora" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
+  <a href="https://github.com/EngindalgaMaku/tr-factbench-demo" target="_blank" rel="noopener noreferrer" data-i="code">Demo kodu ↗</a>
+</dialog>
+</body></html>

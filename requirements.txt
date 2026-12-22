@@ -1,0 +1,7 @@
+fastapi==0.138.1
+uvicorn==0.30.6
+transformers==5.12.1
+peft==0.19.1
+tokenizers==0.22.2
+safetensors==0.7.0
+numpy==2.3.5
