@@ -63,8 +63,8 @@
       </div>
     </div>
     <div class="field">
-      <label for="question"><svg><use href="#chat"/></svg><span data-i="question">Soru</span><small data-i="optional">(isteğe bağlı)</small></label>
-      <input id="question" maxlength="500" placeholder="İddia hangi soruya yanıt veriyor?">
+      <label for="question"><svg><use href="#chat"/></svg><span data-i="question">Soru</span></label>
+      <input id="question" required maxlength="500" placeholder="İddia hangi soruya yanıt veriyor?">
     </div>
     <div class="field">
       <label for="claim"><svg><use href="#quote"/></svg><span data-i="claim">İddia</span></label>
@@ -89,11 +89,11 @@
 </main>
 <footer>
   <div><svg><use href="#university"/></svg><span data-i="university">Burdur Mehmet Akif Ersoy Üniversitesi</span><b>·</b><span data-i="institute">Fen Bilimleri Enstitüsü</span></div>
-  <div>Engin Dalga <b>·</b> Serkan Ballı</div>
+  <div><span>Engin Dalga</span><b>·</b><span><span data-i="advisor">Danışman</span> Prof. Dr. Serkan Ballı</span></div>
 </footer>
 <dialog id="help" aria-labelledby="guide">
   <div class="row"><h2 data-i="how" id="guide">Nasıl çalışır?</h2><button id="close" aria-label="Kapat"><svg><use href="#close-icon"/></svg></button></div>
-  <p data-i="guide">Kaynak metni ve bir iddiayı Türkçe girin. İsterseniz iddianın yanıtladığı soruyu da ekleyin. ELECTRA-TR modeli yalnızca bu girdileri karşılaştırır. İnternette arama yapmaz.</p>
+  <p data-i="guide">Kaynak metni, soruyu ve soruya yanıt veren iddiayı Türkçe girin. Üç alan da zorunludur. ELECTRA-TR modeli yalnızca bu girdileri karşılaştırır. İnternette arama yapmaz.</p>
   <dl></dl>
   <p data-i="privacy">Toplam girdi sınırı 512 token’dır. Metinler bu sunucuda işlenir ve uygulama tarafından kaydedilmez. Kişisel veya gizli bilgiler girmeyin.</p>
   <a href="https://huggingface.co/angeldust007/tr-factbench-electra-lora" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>

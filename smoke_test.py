@@ -32,6 +32,7 @@ for (title, context, question, claim), label in zip(samples, labels):
     assert abs(sum(item["scores"].values()) - 1) < 0.0001
     assert item["label"] == label == max(item["scores"], key=item["scores"].get)
     print(title, label)
-assert check(dict(context="elma " * 600, claim="Elma"), 422)["error"] == "too_long"
-assert check(dict(context=" ", claim="Elma"), 422)["error"] == "required"
+assert check(dict(context="elma " * 600, question="Ne?", claim="Elma"), 422)["error"] == "too_long"
+assert check(dict(context="Metin", claim="Elma"), 422)["error"] == "required"
+assert check(dict(context="Metin", question=" ", claim="Elma"), 422)["error"] == "required"
 print("OK")

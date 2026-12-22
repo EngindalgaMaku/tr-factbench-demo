@@ -37,16 +37,16 @@ const names = {
 const en = {
   title: "Turkish Claim Verification", how: "How it works", live:"Live demo",
   intro: "TR-FactBench is a research project that evaluates how well a source passage supports a claim in Turkish.",
-  source:"Source passage", examples:"Try an example", question:"Question", optional:"(optional)", claim:"Claim",
+  source:"Source passage", examples:"Try an example", question:"Question", advisor:"Advisor", claim:"Claim",
   clear:"Clear", submit:"Verify claim", result:"Model prediction",
   university:"Burdur Mehmet Akif Ersoy University", institute:"Institute of Science",
   caution:"Percentages are model probabilities for each class. They do not measure real-world truth.",
-  guide:"Enter a passage and claim in Turkish. You can also add the question the claim answers. The ELECTRA-TR model compares only these inputs and does not search the web.",
+  guide:"Enter a passage, a question and a claim answering it in Turkish. All three fields are required. The ELECTRA-TR model compares only these inputs and does not search the web.",
   privacy:"The combined input limit is 512 tokens. Text is processed on this server and is not saved by the application. Please omit personal or confidential information.",
   code:"Demo source ↗"
 };
 const messages = {
-  required:["Kaynak metin ve iddia alanlarını doldurun.","Please enter a source passage and a claim."],
+  required:["Kaynak metin, soru ve iddia alanlarını doldurun.","Please enter a passage, a question and a claim."],
   invalid:["Alanları ve metin uzunluğunu kontrol edin.","Check the text and input lengths."],
   busy:["Model şu anda meşgul. Birkaç saniye sonra tekrar deneyin.","The model is busy. Please retry in a few seconds."],
   failed:["Modele ulaşılamadı. Lütfen tekrar deneyin.","Could not reach the model. Please try again."],

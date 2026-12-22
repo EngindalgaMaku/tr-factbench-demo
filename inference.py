@@ -20,7 +20,7 @@ class Verifier:
             str(folder(BASE)), num_labels=4, local_files_only=True, use_safetensors=True
         )
         self.model = PeftModel.from_pretrained(base, adapter, local_files_only=True).eval()
-        self.predict("Kütüphane pazartesi açılır.", "", "Kütüphane pazartesi açılır.")
+        self.predict("Kütüphane pazartesi açılır.", "Kütüphane ne zaman açılır?", "Kütüphane pazartesi açılır.")
 
     def predict(self, context, question, claim):
         import torch

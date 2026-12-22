@@ -3,9 +3,9 @@
 [Türkçe iddia doğrulama](https://trfactbench.kodleon.com) · [Araştırma ve veri](https://github.com/EngindalgaMaku/tr-factbench) · [Model](https://huggingface.co/angeldust007/tr-factbench-electra-lora)
 
 Burdur Mehmet Akif Ersoy Üniversitesi, Fen Bilimleri Enstitüsü  
-Engin Dalga · Serkan Ballı
+Engin Dalga · Danışman Prof. Dr. Serkan Ballı
 
-Türkçe kaynak metni, isteğe bağlı soruyu ve iddiayı girin. Türkçe ELECTRA ve TR-FactBench LoRA adaptörü dört sınıf için olasılık üretir. Karar yalnızca kaynak metne göre verilir. Model yanılabilir. Örneklerin tümü gösterim için yazılmıştır.
+Türkçe kaynak metni, soruyu ve iddiayı girin. Türkçe ELECTRA ve TR-FactBench LoRA adaptörü dört sınıf için olasılık üretir. Karar yalnızca kaynak metne göre verilir. Model yanılabilir. Örneklerin tümü gösterim için yazılmıştır.
 
 ## Çalıştırma
 
@@ -25,7 +25,7 @@ Docker olmadan Python 3.12+ ile boş bir sanal ortamda çalıştırmak için
 
 - Türkçe ve İngilizce arayüz aynı Türkçe modeli kullanır. Metin çevrilmez.
 - GET /health model hazır olduğunda HTTP 200 döndürür.
-- POST /api/verify JSON biçiminde context, question ve claim alanlarını alır. question atlanabilir. Yanıt label, scores ve tokens alanlarını içerir.
+- POST /api/verify JSON biçiminde context, question ve claim alanlarını alır. Üç alan da zorunludur. Yanıt label, scores ve tokens alanlarını içerir.
 - Model girdisi iki bölümden oluşur. İlk bölüm [CONTEXT] ve kaynak metindir. İkinci bölüm [QUESTION] ile soruyu ve [CLAIM] ile iddiayı içerir. Özel belirteçlerle birlikte toplam 512 token sınırını aşan istekler HTTP 422 ile reddedilir.
 - Uygulama metinleri veya sonuçları diske kaydetmez. Sunucu ve ağ hizmetleri bağlantı verilerini işleyebilir. Kişisel veya gizli bilgi göndermeyin.
 

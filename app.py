@@ -62,14 +62,15 @@ async def verify(request: Request):
         data = json.loads(raw.decode("utf-8"))
         if not isinstance(data, dict) or data.keys() - MAX_CHARS.keys():
             return error("invalid")
-        data.setdefault("question", "")
+        if set(data) != set(MAX_CHARS):
+            return error("required")
         for key, limit in MAX_CHARS.items():
             value = data.get(key)
             if not isinstance(value, str) or len(value) > limit:
                 return error("invalid")
             data[key] = value.strip()
             data[key].encode("utf-8")
-            if key != "question" and not data[key]:
+            if not data[key]:
                 return error("required")
     except (ValueError, RecursionError):
         return error("invalid", 400)
